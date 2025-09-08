@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrikinesis - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-dumbbell"></i>
+                <span>Nutrikinesis</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+                <a href="/workout" class="nav-link">
+                    <i class="fas fa-play"></i>
+                    Entrenar
+                </a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Bienvenido a Nutrikinesis</h1>
+                <p>Trackea los ejercicios que hagas para ver si estás haciendo bien la técnica</p>
+                <a href="/workout" class="btn btn-primary">
+                    <i class="fas fa-play"></i>
+                    Comenzar Entrenamiento
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="today-workouts">0</span>
+                        <span class="stat-label">Entrenamientos Hoy</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-redo"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="today-reps">0</span>
+                        <span class="stat-label">Total Repeticiones</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="avg-quality">0</span>
+                        <span class="stat-label">Calidad Promedio</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="total-time">0</span>
+                        <span class="stat-label">Minutos</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercises Grid -->
+        <section class="exercises-section">
+            <h2>Elige tu Ejercicio</h2>
+            <div class="exercises-grid">
+                <div class="exercise-card" data-exercise="flexiones">
+                    <div class="exercise-icon">
+                        <i class="fas fa-hand-paper"></i>
+                    </div>
+                    <h3>Flexiones</h3>
+                    <p>Fortalecimiento del tren superior y core</p>
+                    <div class="exercise-stats">
+                        <span>Análisis de Forma IA</span>
+                        <span>Contador de Repeticiones</span>
+                    </div>
+                </div>
+                
+                <div class="exercise-card" data-exercise="sentadillas">
+                    <div class="exercise-icon">
+                        <i class="fas fa-angle-double-down"></i>
+                    </div>
+                    <h3>Sentadillas</h3>
+                    <p>Potencia del tren inferior y glúteos</p>
+                    <div class="exercise-stats">
+                        <span>Seguimiento de Profundidad</span>
+                        <span>Corrección de Forma</span>
+                    </div>
+                </div>
+                
+                <div class="exercise-card" data-exercise="dominadas">
+                    <div class="exercise-icon">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <h3>Dominadas</h3>
+                    <p>Fuerza de espalda y brazos</p>
+                    <div class="exercise-stats">
+                        <span>Rango de Movimiento</span>
+                        <span>Control de Forma</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Workouts -->
+        <section class="history-section">
+            <h2>Entrenamientos Recientes</h2>
+            <div class="workout-history" id="workout-history">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    Cargando entrenamientos...
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

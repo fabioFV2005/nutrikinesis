@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrikinesis - Workout Session</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="workout-container">
+        <!-- Header -->
+        <header class="workout-header">
+            <div class="header-left">
+                <a href="/" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Dashboard
+                </a>
+            </div>
+            <div class="header-center">
+                <h1 id="current-exercise">Select Exercise</h1>
+            </div>
+            <div class="header-right">
+                <button id="reset-btn" class="btn btn-outline">
+                    <i class="fas fa-redo"></i>
+                    Reset
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workout Area -->
+        <div class="workout-main">
+            <!-- Camera Section -->
+            <div class="camera-section">
+                <div class="camera-container">
+                    <video id="camera-feed" autoplay muted playsinline></video>
+                    <img id="processed-feed" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;" alt="Processed with landmarks">
+                    <canvas id="pose-canvas"></canvas>
+                    <div class="camera-overlay">
+                        <div class="pose-status" id="pose-status">
+                            <i class="fas fa-search"></i>
+                            <span>Looking for pose...</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Camera Controls -->
+                <div class="camera-controls">
+                    <button id="start-camera" class="btn btn-primary">
+                        <i class="fas fa-video"></i>
+                        Start Camera
+                    </button>
+                    <button id="stop-camera" class="btn btn-secondary" style="display: none;">
+                        <i class="fas fa-video-slash"></i>
+                        Stop Camera
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exercise Selection -->
+            <div class="exercise-selection">
+                <h3>Seleccionar Ejercicio</h3>
+                <div class="exercise-buttons">
+                    <button class="exercise-btn" data-exercise="flexiones">
+                        <i class="fas fa-hand-paper"></i>
+                        Flexiones
+                    </button>
+                    <button class="exercise-btn" data-exercise="sentadillas">
+                        <i class="fas fa-angle-double-down"></i>
+                        Sentadillas
+                    </button>
+                    <button class="exercise-btn" data-exercise="dominadas">
+                        <i class="fas fa-arrow-up"></i>
+                        Dominadas
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Panel -->
+        <div class="stats-panel">
+            <!-- Rep Counter -->
+            <div class="stat-box">
+                <div class="stat-icon">
+                    <i class="fas fa-redo"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="rep-counter">0</div>
+                    <div class="stat-label">Repetitions</div>
+                </div>
+            </div>
+
+            <!-- Timer/Duration -->
+            <div class="stat-box">
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="timer">00:00</div>
+                    <div class="stat-label">Duration</div>
+                </div>
+            </div>
+
+            <!-- Quality Score -->
+            <div class="stat-box">
+                <div class="stat-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="quality-score">0</div>
+                    <div class="stat-label">Quality %</div>
+                </div>
+            </div>
+
+            <!-- Current Stage -->
+            <div class="stat-box">
+                <div class="stat-icon">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="exercise-stage">Ready</div>
+                    <div class="stat-label">Stage</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Panel -->
+        <div class="feedback-panel">
+            <div class="feedback-content">
+                <h4>Real-time Feedback</h4>
+                <div id="feedback-text" class="feedback-text">
+                    Select an exercise and start your camera to begin training with AI guidance.
+                </div>
+            </div>
+            
+            <!-- Progress Bars -->
+            <div class="progress-indicators">
+                <div class="progress-item">
+                    <label>Form Quality</label>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quality-progress"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <label>Exercise Progress</label>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="exercise-progress"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button id="save-workout" class="btn btn-success" style="display: none;">
+                <i class="fas fa-save"></i>
+                Save Workout
+            </button>
+            <button id="start-workout" class="btn btn-primary">
+                <i class="fas fa-play"></i>
+                Start Workout
+            </button>
+            <button id="pause-workout" class="btn btn-warning" style="display: none;">
+                <i class="fas fa-pause"></i>
+                Pause
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Initializing AI Trainer...</p>
+        </div>
+    </div>
+
+        <!-- Camera and workout scripts -->
+    <script src="{{ url_for('static', filename='js/camera_simple.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
